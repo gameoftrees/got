@@ -852,6 +852,7 @@ gotweb_process_request(struct request *c)
 	const struct got_error *error = NULL;
 	struct server *srv = c->srv;
 	struct custom_css *css = &srv->custom_css;
+	struct gotweb_logo *logo = &srv->logo;
 	struct website *site;
 	struct querystring *qs = NULL;
 	struct repo_dir *repo_dir = NULL;
@@ -883,6 +884,16 @@ gotweb_process_request(struct request *c)
 			free(request_path);
 			return r;
 		}
+
+		if (logo->repo_path[0] != '\0' &&
+		    got_path_cmp(logo->path, request_path, strlen(logo->path),
+		        strlen(request_path)) == 0) {
+			r = gotweb_serve_file_from_repo(c,
+			    logo->repo_path, logo->branch_name, logo->path);
+			free(request_path);
+			return r;
+		}
+
 
 		error = gotweb_serve_htdocs(c, request_path);
 		if (error)

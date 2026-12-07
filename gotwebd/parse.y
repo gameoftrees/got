@@ -670,13 +670,35 @@ serveropts1	: REPOS_PATH STRING {
 			free($2);
 		}
 		| LOGO STRING {
-			n = strlcpy(new_srv->logo, $2, sizeof(new_srv->logo));
-			if (n >= sizeof(new_srv->logo)) {
-				yyerror("%s: logo truncated", __func__);
+			n = strlcpy(new_srv->logo.path, $2,
+			    sizeof(new_srv->logo.path));
+			if (n >= sizeof(new_srv->logo.path)) {
+				yyerror("%s: logo path too long", __func__);
 				free($2);
 				YYERROR;
 			}
 			free($2);
+		}
+		| LOGO REPOSITORY STRING {
+			n = strlcpy(new_srv->logo.repo_path, $3,
+			    sizeof(new_srv->logo.repo_path));
+			if (n >= sizeof(new_srv->logo.repo_path)) {
+				yyerror("%s: logo path too long", __func__);
+				free($3);
+				YYERROR;
+			}
+			free($3);
+		}
+		| LOGO BRANCH STRING {
+			n = strlcpy(new_srv->logo.branch_name, $3,
+			    sizeof(new_srv->logo.branch_name));
+			if (n >= sizeof(new_srv->logo.branch_name)) {
+				yyerror("%s: logo branch name too long",
+				    __func__);
+				free($3);
+				YYERROR;
+			}
+			free($3);
 		}
 		| LOGO_URL STRING {
 			n = strlcpy(new_srv->logo_url, $2,
@@ -2165,8 +2187,8 @@ conf_new_server(const char *name)
 	    sizeof(srv->site_link));
 	if (n >= sizeof(srv->site_link))
 		fatalx("%s: strlcpy", __func__);
-	n = strlcpy(srv->logo, D_GOTLOGO,
-	    sizeof(srv->logo));
+	n = strlcpy(srv->logo.path, D_GOTLOGO,
+	    sizeof(srv->logo.path));
 	if (n >= sizeof(srv->logo))
 		fatalx("%s: strlcpy", __func__);
 	n = strlcpy(srv->logo_url, D_GOTURL, sizeof(srv->logo_url));
