@@ -689,14 +689,36 @@ serveropts1	: REPOS_PATH STRING {
 			free($2);
 		}
 		| CUSTOM_CSS STRING {
-			n = strlcpy(new_srv->custom_css, $2,
-			    sizeof(new_srv->custom_css));
-			if (n >= sizeof(new_srv->custom_css)) {
+			n = strlcpy(new_srv->custom_css.path, $2,
+			    sizeof(new_srv->custom_css.path));
+			if (n >= sizeof(new_srv->custom_css.path)) {
 				yyerror("%s: custom_css truncated", __func__);
 				free($2);
 				YYERROR;
 			}
 			free($2);
+		}
+		| CUSTOM_CSS REPOSITORY STRING {
+			n = strlcpy(new_srv->custom_css.repo_path, $3,
+			    sizeof(new_srv->custom_css.repo_path));
+			if (n >= sizeof(new_srv->custom_css.repo_path)) {
+				yyerror("%s: custom_css repository path "
+				    "too long", __func__);
+				free($3);
+				YYERROR;
+			}
+			free($3);
+		}
+		| CUSTOM_CSS BRANCH STRING {
+			n = strlcpy(new_srv->custom_css.branch_name, $3,
+			    sizeof(new_srv->custom_css.branch_name));
+			if (n >= sizeof(new_srv->custom_css.branch_name)) {
+				yyerror("%s: custom_css branch name "
+				    "too long", __func__);
+				free($3);
+				YYERROR;
+			}
+			free($3);
 		}
 		| SHOW_SITE_OWNER boolean {
 			new_srv->show_site_owner = $2;
@@ -2150,8 +2172,9 @@ conf_new_server(const char *name)
 	n = strlcpy(srv->logo_url, D_GOTURL, sizeof(srv->logo_url));
 	if (n >= sizeof(srv->logo_url))
 		fatalx("%s: strlcpy", __func__);
-	n = strlcpy(srv->custom_css, D_GOTWEBCSS, sizeof(srv->custom_css));
-	if (n >= sizeof(srv->custom_css))
+	n = strlcpy(srv->custom_css.path, D_GOTWEBCSS,
+	    sizeof(srv->custom_css.path));
+	if (n >= sizeof(srv->custom_css.path))
 		fatalx("%s: strlcpy", __func__);
 
 	srv->show_site_owner = D_SHOWSOWNER;

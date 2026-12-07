@@ -171,7 +171,7 @@ nextsep(char *s, char **t)
 	const struct querystring *qs = c->t->qs;
 	struct gotweb_url	 u_path, u_logout;
 	char			 prefix[MAX_DOCUMENT_URI * 2];
-	const char		*css = srv->custom_css;
+	const char		*css = srv->custom_css.path;
 	const char		*url_root, *url_path;
 
 	strlcpy(prefix, "/", sizeof(prefix));
@@ -1482,7 +1482,7 @@ date: {{ datebuf }} {{ " UTC" }} {{ "\n" }}
 	struct request		*c = tp->tp_arg;
 	struct server		*srv = c->srv;
 	char			 prefix[MAX_DOCUMENT_URI * 2];
-	const char		*css = srv->custom_css;
+	const char		*css = srv->custom_css.path;
 	const char		*url_root, *url_path;
 	struct gotweb_url	url;
 

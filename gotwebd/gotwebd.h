@@ -435,6 +435,12 @@ struct website {
 	struct gotwebd_access_rule_list access_rules;
 };
 
+struct custom_css {
+	char path[PATH_MAX];
+	char repo_path[PATH_MAX];
+	char branch_name[MAX_BRANCH_NAME];
+};
+
 struct server {
 	TAILQ_ENTRY(server)	 entry;
 
@@ -451,7 +457,7 @@ struct server {
 	char		 site_link[GOTWEBD_MAXTEXT];
 	char		 logo[GOTWEBD_MAXTEXT];
 	char		 logo_url[GOTWEBD_MAXTEXT];
-	char		 custom_css[PATH_MAX];
+	struct custom_css custom_css;
 	char		 login_hint_user[MAX_IDENTIFIER_SIZE];
 	char		 login_hint_port[GOTWEBD_MAXPORT];
 
