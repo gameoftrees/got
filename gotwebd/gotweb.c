@@ -264,7 +264,7 @@ const struct got_error *
 gotweb_serve_htdocs(struct request *c, const char *request_path)
 {
 	const struct got_error *error = NULL;
-	struct server *srv = c->srv;;
+	struct server *srv = c->srv;
 	struct media_type *m;
 	char *ondisk_path = NULL;
 	int n, fd = -1;
@@ -627,7 +627,7 @@ gotweb_route_request(int *is_repository_request, struct website **site,
 {
 	const struct got_error *error = NULL;
 	struct gotwebd_fcgi_params *p = &c->fcgi_params;
-	struct server *srv = c->srv;;
+	struct server *srv = c->srv;
 	char *child_path = NULL;
 
 	*is_repository_request = 0;
@@ -729,7 +729,7 @@ int
 gotweb_process_request(struct request *c)
 {
 	const struct got_error *error = NULL;
-	struct server *srv = c->srv;;
+	struct server *srv = c->srv;
 	struct website *site;
 	struct querystring *qs = NULL;
 	struct repo_dir *repo_dir = NULL;
