@@ -1347,6 +1347,8 @@ write_custom_css(struct gotsys_css *css,  int fd, const char *path)
 	struct gotsys_repo *repo;
 	char repo_path[PATH_MAX];
 	int ret;
+	char *name = NULL;
+	size_t namelen;
 
 	if (css->repo_name[0] == '\0')
 		return NULL;
@@ -1355,9 +1357,21 @@ write_custom_css(struct gotsys_css *css,  int fd, const char *path)
 	if (repo == NULL)
 		return NULL;
 	
+	namelen = strlen(repo->name);
+	if (namelen < 4 ||
+	    strcmp(&repo->name[namelen - 4], ".git") != 0) {
+		if (asprintf(&name, "%s.git", repo->name) == -1)
+			return got_error_from_errno("asprintf");
+	} else {
+		name = strdup(repo->name);
+		if (name == NULL)
+			return got_error_from_errno("strdup");
+	}
 	/* TODO: Honour repository path set in gotsysd.conf. */
 	ret = snprintf(repo_path, sizeof(repo_path),
-	    "%s/%s", GOTSYSD_REPOSITORIES_PATH, repo->name);
+	    "%s/%s", GOTSYSD_REPOSITORIES_PATH, name);
+	free(name);
+	name = NULL;
 	if (ret == -1)
 		return got_error_from_errno("snprintf");
 	if ((size_t)ret >= sizeof(repo_path)) {
@@ -1404,6 +1418,8 @@ write_custom_logo(struct gotsys_logo *logo,  int fd, const char *path)
 	struct gotsys_repo *repo;
 	char repo_path[PATH_MAX];
 	int ret;
+	char *name = NULL;
+	size_t namelen;
 
 	if (logo->repo_name[0] == '\0')
 		return NULL;
@@ -1412,9 +1428,21 @@ write_custom_logo(struct gotsys_logo *logo,  int fd, const char *path)
 	if (repo == NULL)
 		return NULL;
 	
+	namelen = strlen(repo->name);
+	if (namelen < 4 ||
+	    strcmp(&repo->name[namelen - 4], ".git") != 0) {
+		if (asprintf(&name, "%s.git", repo->name) == -1)
+			return got_error_from_errno("asprintf");
+	} else {
+		name = strdup(repo->name);
+		if (name == NULL)
+			return got_error_from_errno("strdup");
+	}
 	/* TODO: Honour repository path set in gotsysd.conf. */
 	ret = snprintf(repo_path, sizeof(repo_path),
-	    "%s/%s", GOTSYSD_REPOSITORIES_PATH, repo->name);
+	    "%s/%s", GOTSYSD_REPOSITORIES_PATH, name);
+	free(name);
+	name = NULL;
 	if (ret == -1)
 		return got_error_from_errno("snprintf");
 	if ((size_t)ret >= sizeof(repo_path)) {
