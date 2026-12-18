@@ -1,3 +1,5 @@
+.include "../../got-version.mk"
+
 .PATH:${.CURDIR}/../../lib
 
 REGRESS_TARGETS=test_gotwebd test_gotwebd_paginate
