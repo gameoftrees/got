@@ -39,10 +39,6 @@
 #define GOTSYSD_PATH_GOTSH		"/usr/local/bin/gotsh"
 #endif
 
-#ifndef GOTD_PATH
-#define GOTD_PATH		"/usr/local/bin/gotsh"
-#endif
-
 #ifndef GOTSYSD_HOMEDIR
 #define GOTSYSD_HOMEDIR		"/home"
 #endif
