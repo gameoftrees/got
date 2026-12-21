@@ -618,7 +618,7 @@ invalid:
 static int
 validate_password(const char *s, size_t len)
 {
-	static const u_int8_t base64chars[] =
+	static const uint8_t base64chars[] =
 	    "./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 	size_t i;
 
@@ -687,7 +687,7 @@ invalid:
 static int
 validate_authorized_key(const char *s, size_t len)
 {
-	static const u_int8_t base64chars[] =
+	static const uint8_t base64chars[] =
 	    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
 	size_t i;
 
