@@ -812,7 +812,7 @@ prepare_merge(int *do_merge, char **apath, FILE **afile,
 		 * parsed gibberish.
 		 */
 		if (err && !(err->code == GOT_ERR_ERRNO && errno == ENOENT) &&
-		    err->code != GOT_ERR_NO_OBJ)
+		    err->code != GOT_ERR_NO_OBJ && err->code != GOT_ERR_NOT_REF)
 			return err;
 		*do_merge = err == NULL;
 		err = NULL;
